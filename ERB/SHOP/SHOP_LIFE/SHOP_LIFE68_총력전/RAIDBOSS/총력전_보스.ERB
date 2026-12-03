@@ -19,14 +19,23 @@ VARSET 총력전_보스_활동_퇴장, -1
 ;-------------------------------------------------
 @총력전_보스활동_추가(num)
 #DIM num ; 보스 번호
-#DIM DYNAMIC iTmp
+#LOCALSIZE 1
 
 VARSIZE 총력전_보스_활동
-FOR iTmp, 0, RESULT
-	IF 총력전_보스_활동:iTmp == num
+FOR LOCAL, 0, RESULT
+	IF 총력전_보스_활동:LOCAL == num
 		BREAK
-	ELSEIF 총력전_보스_활동:iTmp == -1
-		총력전_보스_활동:iTmp = num
+	ELSEIF 총력전_보스_활동:LOCAL == -1
+		; 보스 번호 이동
+		IF LOCAL > 0
+			; 살짝 미친 짓인거 같지만
+			FOR LOCAL, LOCAL, 0, -1
+				; PRINTFORML 번호 이동 {총력전_보스_활동:(LOCAL - 1)}: {LOCAL - 1} -> {LOCAL}
+				총력전_보스_활동:LOCAL = 총력전_보스_활동:(LOCAL - 1)
+			NEXT
+		ENDIF
+		; 총력전_보스_활동:0 에 추가
+		총력전_보스_활동:0 = num
 		BREAK
 	ENDIF
 NEXT
