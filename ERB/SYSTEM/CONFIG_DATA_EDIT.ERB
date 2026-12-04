@@ -47,7 +47,7 @@ PRINTBUTTON "15[MASTER와 캐릭터를 바꿔 넣는다]", 15
 PRINTL
 PRINTBUTTON "16[기존의 캐릭터의 클론 생성]", 16
 PRINTL
-PRINTBUTTON "17[전캐릭터의 행동완료를 리셋트]", 17
+PRINTBUTTON "17[전캐릭터의 행동완료를 리셋]", 17
 PRINTL
 PRINTBUTTON "18[모든 장비를 리셋]", 18
 PRINTL
@@ -1339,7 +1339,7 @@ ELSEIF RESULT == 362
 
 ELSEIF RESULT == 400
 	PRINTFORML 모든 캐릭터를 첫대면 상태에 되돌립니다
-	CALL ASK_MULTI("실행(플래그만 리셋트)", "실행(플래그·호감도·종속도·의존도·함락소질을 리셋트)", "캔슬")
+	CALL ASK_MULTI("실행(플래그만 리셋)", "실행(플래그·호감도·종속도·의존도·함락소질을 리셋)", "캔슬")
 	IF RESULT == 0
 		FOR LOCAL:0, 0, CHARANUM
 			IF LOCAL:0 != MASTER
